@@ -175,9 +175,9 @@ section{position:relative}
 @media (max-width:860px){.hpin{height:auto;padding-top:30px}.track{flex-direction:column;width:auto;padding-right:var(--g)}.panel{width:100%;height:auto;grid-template-columns:1fr}.panel .win{margin:0 18px;min-height:220px;order:-1;margin-top:18px}.wprog{display:none}}
 
 /* education: stone steps, like the ones in the photo */
-.stairs{display:flex;align-items:flex-end;gap:10px;height:clamp(320px,46vh,460px);margin-top:clamp(30px,5vh,60px);border-bottom:2px solid var(--ink)}
+.stairs{display:flex;align-items:flex-end;gap:10px;--rise:clamp(26px,5.5vh,60px);margin-top:clamp(56px,9vh,96px);border-bottom:2px solid var(--ink)}
 .step{flex:1;position:relative;border-radius:16px 16px 0 0;background:var(--card);border:1px solid var(--line);border-bottom:0;text-align:left;padding:18px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;transition:background .4s,color .4s,transform .4s var(--ease)}
-.step:nth-child(1){height:34%}.step:nth-child(2){height:54%}.step:nth-child(3){height:74%}.step:nth-child(4){height:94%}
+.step{height:calc(var(--ch,170px) + 36px + var(--k) * var(--rise))}.step:nth-child(1){--k:0}.step:nth-child(2){--k:1}.step:nth-child(3){--k:2}.step:nth-child(4){--k:3}
 .step::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 14px)}
 .step .yr{font-family:var(--serif);font-style:italic;font-size:clamp(34px,3.6vw,58px);line-height:1;color:var(--gold);font-variation-settings:"SOFT" 100}
 .step .t{display:block;font-weight:600;font-size:clamp(15px,1.2vw,18px);margin-top:8px;line-height:1.25}
@@ -471,6 +471,8 @@ $('#stairs').innerHTML = EDU.map((e, i) => `<button class="step${e.here ? ' cur'
 const EMQ = matchMedia('(max-width:760px)');
 function placeEdu(){ const d = $('#edet'), st = $('#stairs'), b = st.querySelector('[aria-selected=true]'); if (EMQ.matches && b){ b.after(d); d.style.marginLeft = getComputedStyle(b).marginLeft; } else { st.after(d); d.style.marginLeft = ''; } }
 EMQ.addEventListener('change', placeEdu);
+function sizeStairs(){ let m = 0; $$('.step .st-in').forEach(e => m = Math.max(m, e.offsetHeight)); $('#stairs').style.setProperty('--ch', m + 'px'); }
+sizeStairs(); addEventListener('resize', sizeStairs); if (document.fonts) document.fonts.ready.then(sizeStairs);
 function showEdu(i){ const e = EDU[i]; $$('.step').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); const d = $('#edet'); d.innerHTML = `<div><h3>${e.t}</h3><p class="where">${e.w}</p>${e.score && e.score[0] !== e.yr ? `<p class="score"><b>${e.score[0]}</b>${e.score[1]}</p>` : ''}</div><p class="d">${e.d}</p>`; if (window.gsap && !RM) gsap.from(d.children, {y:16, opacity:0, duration:.6, stagger:.06, ease:'expo.out'}); placeEdu(); }
 $$('.step').forEach((b, i) => { b.addEventListener('click', () => showEdu(i)); b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + EDU.length) % EDU.length; showEdu(n); $$('.step')[n].focus(); } }); });
 showEdu(2);
@@ -584,7 +586,7 @@ function run(){
   // work: the arc rises into view
   gsap.from('#arc', {y:160, opacity:0, duration:1.4, ease:'expo.out', scrollTrigger:{trigger:'#arcwrap', start:'top 80%'}});
   // education: the steps rise
-  gsap.from('.step', {height:0, duration:1.2, stagger:.12, ease:'expo.out', scrollTrigger:{trigger:'#stairs', start:'top 75%'}});
+  gsap.from('.step', {height:0, duration:1.2, stagger:.12, ease:'expo.out', clearProps:'height', scrollTrigger:{trigger:'#stairs', start:'top 75%'}});
   gsap.from('.step .st-in', {opacity:0, y:20, duration:.8, stagger:.12, delay:.5, ease:'expo.out', scrollTrigger:{trigger:'#stairs', start:'top 75%'}});
 
   // road: draws as you scroll, stops pop in
