@@ -61,7 +61,7 @@ header.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-fi
 @media (max-width:820px){.pills{display:none}}
 
 /* hero */
-.hero{min-height:100svh;padding-top:clamp(96px,13svh,130px);padding-bottom:clamp(36px,6svh,70px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,80px);align-items:center;position:relative;max-width:1680px;margin-inline:auto;box-sizing:border-box}
+.hero{min-height:100svh;padding-top:clamp(96px,13svh,130px);padding-bottom:clamp(84px,11svh,110px);display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:center;gap:clamp(40px,6vw,120px);align-items:center;position:relative;max-width:1680px;margin-inline:auto;box-sizing:border-box}
 .hello{font-family:var(--hand);font-size:clamp(26px,min(2.6vw,5svh),44px);color:var(--gold);transform:rotate(-4deg);display:inline-block;margin-bottom:6px}
 .hero h1{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(64px,min(11.5vw,21svh),260px);line-height:.86;letter-spacing:-.035em}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -71,7 +71,7 @@ header.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-fi
 .hero .intro p{max-width:40ch;font-size:clamp(17px,1.3vw,20px)}
 .hero .intro .tags{display:flex;flex-wrap:wrap;gap:8px;max-width:340px}
 .tag{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;background:var(--card)}
-.archbox{position:relative;justify-self:end;width:min(100%,calc((100svh - clamp(96px,13svh,130px) - clamp(36px,6svh,70px) - 40px) * .75),600px)}
+.archbox{position:relative;justify-self:start;width:min(44vw,calc((100svh - clamp(96px,13svh,130px) - clamp(84px,11svh,110px) - 40px) * .75),600px)}
 .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--card)}
 .arch img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:52% 34%}
 .badge{position:absolute;left:-58px;bottom:56px;width:132px;height:132px;border-radius:50%;background:var(--gold);color:#12382B;display:grid;place-items:center}
