@@ -118,10 +118,10 @@ section{position:relative}
 @media (max-width:700px){.stickers{height:auto;display:flex;flex-wrap:wrap;gap:10px}.stk{position:relative;left:auto!important;top:auto!important}.drag-hint{display:none}}
 
 /* work: arc of arch-shaped cards */
-.arcwrap{position:relative;height:clamp(440px,64vh,620px);margin-top:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.arcwrap{--ah:clamp(440px,64vh,620px);position:relative;height:var(--ah);margin-top:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .arcwrap.drag{cursor:grabbing}
 .arc{position:absolute;left:50%;top:100%;width:0;height:0}
-.ac{--w:clamp(220px,19vw,290px);position:absolute;left:0;top:0;width:var(--w);margin-left:calc(var(--w) / -2);aspect-ratio:3/4.3;border-radius:999px 999px 24px 24px;background:var(--c);color:#12382B;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:34% 18px 22px;will-change:transform;transition:box-shadow .5s var(--ease),outline-color .4s;outline:3px solid transparent;outline-offset:6px;box-shadow:0 30px 50px -34px rgba(0,0,0,.5)}
+.ac{--w:min(clamp(220px,19vw,290px),calc((var(--ah) - 46px) * .69));position:absolute;left:0;top:0;width:var(--w);margin-left:calc(var(--w) / -2);aspect-ratio:3/4.3;border-radius:999px 999px 24px 24px;background:var(--c);color:#12382B;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:34% 18px 22px;will-change:transform;transition:box-shadow .5s var(--ease),outline-color .4s;outline:3px solid transparent;outline-offset:6px;box-shadow:0 30px 50px -34px rgba(0,0,0,.5)}
 .ac.on{outline-color:var(--gold)}
 .ac .k{font-size:13px;opacity:.7}
 .ac b{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(64px,6vw,96px);line-height:.85;letter-spacing:-.04em;font-variation-settings:"SOFT" 100,"opsz" 144}
@@ -140,13 +140,13 @@ section{position:relative}
 .pdet li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
 .pdet .lk{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .pdet .btn:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media (max-width:860px){.pdet{grid-template-columns:1fr}.pdet .lk{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.arcwrap{height:440px}}
+@media (max-width:860px){.pdet{grid-template-columns:1fr}.pdet .lk{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.arcwrap{--ah:440px}}
 /* tech stack under the selected card */
-.astack{position:absolute;left:50%;bottom:clamp(18px,3vh,30px);transform:translateX(-50%);z-index:80;width:min(640px,calc(100% - 40px));text-align:center;pointer-events:none}
+.astack{position:relative;margin:18px auto 0;width:min(720px,calc(100% - 40px));text-align:center;min-height:62px}
 .astack small{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
 .astack .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .astack .chips span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
-@media (max-width:700px){.astack{bottom:12px}.astack small{display:none}.astack .chips span{font-size:12px;padding:4px 9px}}
+@media (max-width:700px){.astack{min-height:0}.astack small{display:none}.astack .chips span{font-size:12px;padding:4px 9px}}
 /* old horizontal ride (unused) */
 .work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .work .head p{max-width:34ch;color:var(--mute)}
@@ -269,6 +269,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 .pxl:hover,.pxl:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #C9A43E}
 .pxl .me{position:relative;left:auto;top:auto;flex:none;animation:bob 1s steps(2) infinite}
 .pxl-t{animation:pxblink 1.2s steps(1) infinite}
+.pxl.mini{padding:6px;gap:0}.pxl.mini .pxl-t{display:none}.pxl.mini:hover,.pxl.mini:focus-visible{padding:9px 16px 9px 12px;gap:12px}.pxl.mini:hover .pxl-t,.pxl.mini:focus-visible .pxl-t{display:inline}
 @keyframes pxblink{50%{opacity:0}}
 .pxl-tip{position:absolute;left:-3px;bottom:calc(100% + 12px);background:#F4EFE2;color:#0B1A15;border:3px solid #0B1A15;padding:7px 11px;font-size:11.5px;letter-spacing:.04em;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;animation:pxtip 6s 5s steps(1)}
 .pxl:hover .pxl-tip,.pxl:focus-visible .pxl-tip{opacity:1;transform:none}
@@ -369,7 +370,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 
   <section class="sec work" id="work" aria-labelledby="wh">
     <div class="head wrap"><div><span class="kicker">things I've built</span><h2 class="h2" id="wh">Selected <em>work</em></h2></div><p>Seven projects on an arc. Drag it, scroll sideways, or use the arrows.</p></div>
-    <div class="arcwrap" id="arcwrap" aria-roledescription="carousel" aria-label="Projects"><div class="arc" id="arc"></div><div class="astack" id="astack" aria-live="polite"></div></div>
+    <div class="arcwrap" id="arcwrap" aria-roledescription="carousel" aria-label="Projects"><div class="arc" id="arc"></div></div>
+    <div class="astack" id="astack" aria-live="polite"></div>
     <div class="arcbar wrap"><span id="ctr">01 / 07</span><span class="arrows"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></span></div>
     <div class="wrap"><div class="pdet" id="pdet" aria-live="polite"></div></div>
   </section>
@@ -488,7 +490,7 @@ setTheme(store.get('am-dn', matchMedia('(prefers-color-scheme: dark)').matches ?
 dn.addEventListener('click', () => setTheme(root.dataset.theme === 'day' ? 'night' : 'day', true));
 
 /* header gets a backdrop once you scroll */
-addEventListener('scroll', () => $('#hdr').classList.toggle('solid', scrollY > 40), {passive:true});
+addEventListener('scroll', () => { $('#hdr').classList.toggle('solid', scrollY > 40); $('.pxl').classList.toggle('mini', scrollY > innerHeight * .6); }, {passive:true});
 
 /* clock */
 const tick = () => $('#clock').textContent = 'Chennai, ' + new Date().toLocaleTimeString('en-IN', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:true});
