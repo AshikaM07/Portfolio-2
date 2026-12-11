@@ -171,6 +171,17 @@ img{display:block;max-width:100%}
 .sm em{font-style:normal;color:var(--gold);font-size:12px}
 @keyframes st{0%,30%{background:var(--gold);color:var(--ink);border-color:var(--gold)}34%,100%{background:transparent;color:var(--ivory)}}
 .cap{font-size:12px;color:#9FB3AA;margin-top:8px;font-family:var(--mono)}
+.case > *,.hero > *,.me-grid > *,.about > *,.shead > *,.crow > *,.proof > *{min-width:0}
+@media (max-width:900px){.vis-frame{aspect-ratio:auto;min-height:min(100vw,520px)}}
+@media (max-width:560px){
+  .scr .pg{grid-template-columns:54px repeat(5,minmax(0,1fr));gap:3px;font-size:9.5px}.scr .pg .a{font-size:10px}
+  a.pxl{padding:6px}.pxl .pxl-t,.pxl .pxl-tip{display:none}
+  .dd{grid-template-columns:1fr}.dd .cv{border-right:0;border-bottom:1px solid #DCD3BE}
+  .dd .chat{flex-direction:row;flex-wrap:wrap}.dd .msg{flex:1 1 45%}
+  .term{font-size:11.5px;padding:14px}
+  .term .tl{white-space:pre-wrap;overflow-wrap:anywhere}
+  .sm span{font-size:10px;padding:8px 2px}
+}
 /* phones */
 .phone{width:min(300px,78%);margin:auto;aspect-ratio:9/18.5;border-radius:40px;background:#0A0F0D;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .scr{width:100%;height:100%;border-radius:31px;overflow:hidden;background:#FBF8F0;color:var(--ink);padding:34px 14px 14px;font-size:12.5px;position:relative}
@@ -277,6 +288,8 @@ img{display:block;max-width:100%}
 .alist a:hover .go{color:#8A6A12}
 .alist .go a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s var(--ease),color .3s}
 .alist .go a:hover{color:#8A6A12;background-size:100% 1.5px}
+.alist .go a,.alist .go a:hover{display:inline;padding:0}
+@media (max-width:760px){.alist .go{white-space:normal;line-height:2}}
 @media (max-width:760px){.alist a,.alist .row{grid-template-columns:1fr;gap:8px}}
 
 /* about */
@@ -396,9 +409,9 @@ img{display:block;max-width:100%}
   </section>
 
   <section class="proof" aria-label="In numbers">
-    <div><div class="num" data-count="668">0</div><p>automated tests across Doodlr, Deadline Rescue and Privacy Lens, run by CI on every push.</p></div>
-    <div><div class="num" data-count="7">0</div><p>projects you can try right now: five live web apps and three installable Android APKs.</p></div>
-    <div><div class="num" data-count="0" data-from="40">40</div><p>runtime dependencies in NodeForge. HTTP parsing, routing and WebSockets are all written by hand.</p></div>
+    <div><div class="num" data-count="1054">1,054</div><p>automated tests across Ply, Deadline Rescue, Privacy Lens and Doodlr, run by CI on every push.</p></div>
+    <div><div class="num" data-count="7">7</div><p>projects you can try right now: five live web apps and three installable Android APKs.</p></div>
+    <div><div class="num" data-count="0" data-from="40">0</div><p>runtime dependencies in NodeForge. HTTP parsing, routing and WebSockets are all written by hand.</p></div>
   </section>
   <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
 
@@ -442,7 +455,7 @@ img{display:block;max-width:100%}
           <li><b>Fast on a budget phone.</b><span class="muted">287k nodes per second natively on a Galaxy A05s. The APK is 2.96 MB, and the whole play page is 371 KB.</span></li>
         </ul>
         <h4>Proof</h4>
-        <p class="proofline">Rated <em>≈ 2560 on the CCRL Blitz scale</em> over a 600-game gauntlet. <em>10,000 test games</em> with zero illegal moves and zero crashes.</p>
+        <p class="proofline"><em>386 automated tests</em> across C++, TypeScript and Kotlin, run in CI. Rated <em>≈ 2560 on the CCRL Blitz scale</em> over a 600-game gauntlet. <em>10,000 test games</em> with zero illegal moves and zero crashes.</p>
         <h4>Stack</h4>
         <div class="chips"><span>C++20</span><span>WebAssembly</span><span>Emscripten</span><span>Android NDK</span><span>Next.js</span><span>GoogleTest</span><span>Playwright</span></div>
         <div class="links"><a class="btn fill" href="https://ply-chess-engine.vercel.app" target="_blank" rel="noopener" data-cur="Play">Play it live</a><a class="btn line" href="https://github.com/AshikaM07/Ply-Chess-Engine/releases/latest" target="_blank" rel="noopener" data-cur="Get">Download the APK</a><a class="btn line" href="https://github.com/AshikaM07/Ply-Chess-Engine" target="_blank" rel="noopener" data-cur="Open">Project page</a></div>
@@ -747,7 +760,7 @@ if (FINE && !RM) { arch.parentElement.addEventListener('pointermove', e => { con
   const pet = $('#pet'), say = $('#petSay'), rail = $('.pet-rail');
   const spots = [
     ['.hero','happy','Scroll, I’ll follow you'],
-    ['.proof','wow','668 tests?!'],
+    ['.proof','wow','1,054 tests?!'],
     ['#about','love','She sweats the details'],
     ['#work','focus','Ooh, projects'],
     ['[aria-labelledby=c0]','focus','Your move, human'],
@@ -836,8 +849,8 @@ function scrollFX(){
   gsap.to('#arch img', {yPercent:-12, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
   gsap.to('.hero h1', {yPercent:18, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
 
-  $$('.num').forEach(n => { const to = +n.dataset.count, from = +(n.dataset.from || 0); const o = {v:from};
-    gsap.to(o, {v:to, duration:2, ease:'power3.out', scrollTrigger:{trigger:n, start:'top 85%'}, onUpdate: () => n.textContent = Math.round(o.v)}); });
+  $$('.num').forEach(n => { const to = +n.dataset.count, from = +(n.dataset.from || 0); const o = {v:from}; n.textContent = from.toLocaleString('en-US');
+    gsap.to(o, {v:to, duration:2, ease:'power3.out', scrollTrigger:{trigger:n, start:'top 85%'}, onUpdate: () => n.textContent = Math.round(o.v).toLocaleString('en-US')}); });
 
   let x = 0, vel = 0; const mt = $('#mtrack');
   ScrollTrigger.create({onUpdate: s => vel = s.getVelocity()});
